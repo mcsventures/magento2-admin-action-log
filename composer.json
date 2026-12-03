@@ -1,0 +1,25 @@
+{
+    "name": "mconnect/module-admin-action-log",
+    "description": "Records who changed what in the Magento 2 admin: products, categories, customers, orders, CMS, price rules, configuration and admin users, with old and new values.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "version": "1.0.0",
+    "keywords": ["magento", "magento2", "admin", "audit", "action-log", "security"],
+    "homepage": "https://www.mconnectmedia.com/magento-2-admin-action-log.html",
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-config": "*",
+        "magento/module-store": "*",
+        "magento/module-eav": "*",
+        "magento/module-catalog": "*",
+        "magento/module-customer": "*",
+        "magento/module-sales": "*",
+        "magento/module-ui": "*"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"Mconnect\\AdminActionLog\\": ""}
+    }
+}

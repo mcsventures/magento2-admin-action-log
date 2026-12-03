@@ -1,0 +1,66 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\AdminActionLog\ViewModel\LogDetail $viewModel */
+$viewModel = $block->getData('view_model');
+$row = $viewModel->getRow();
+$grid = $viewModel->getGrid();
+?>
+<p><a href="<?= $escaper->escapeUrl($viewModel->getBackUrl()) ?>"><?= $escaper->escapeHtml(__('Back to Admin Action Log')) ?></a></p>
+<?php if ($row === null): ?>
+    <div class="message message-error">
+        <div><?= $escaper->escapeHtml(__('This log entry does not exist. It may have been removed by the retention cleanup.')) ?></div>
+    </div>
+<?php else: ?>
+    <?php $changes = $row->getChangeList(); ?>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <tbody>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Time')) ?></th><td><?= $escaper->escapeHtml($grid->formatDate($row->getData('created_at'))) ?></td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Admin user')) ?></th><td><?= $escaper->escapeHtml((string)$row->getData('username')) ?> (ID <?= $escaper->escapeHtml((string)$row->getData('user_id')) ?>)</td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('IP address')) ?></th><td><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th><td><?= $escaper->escapeHtml(__($grid->getActionLabel((string)$row->getData('action')))) ?></td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Entity')) ?></th><td><?= $escaper->escapeHtml(__($grid->getTypeLabel((string)$row->getData('entity_type')))) ?> <?= $escaper->escapeHtml((string)$row->getData('entity_id')) ?></td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Label')) ?></th><td><?= $escaper->escapeHtml((string)$row->getData('entity_label')) ?></td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Scope')) ?></th><td><?= $escaper->escapeHtml((string)$row->getData('scope')) ?></td></tr>
+            <tr><th class="data-grid-th"><?= $escaper->escapeHtml(__('Admin route')) ?></th><td><?= $escaper->escapeHtml((string)$row->getData('request_action')) ?></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <?php if ((string)$row->getData('entity_id') !== ''): ?>
+        <p><a href="<?= $escaper->escapeUrl($viewModel->getEntityHistoryUrl($row)) ?>"><?= $escaper->escapeHtml(__('All log entries for this record')) ?></a></p>
+    <?php endif; ?>
+    <h2><?= $escaper->escapeHtml(__('Changes')) ?></h2>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Field')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Old value')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('New value')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php if (!$changes): ?>
+                <tr class="data-grid-tr-no-data">
+                    <td class="empty-text" colspan="3">
+                        <?php if ((string)$row->getData('action') === 'update'): ?>
+                            <?= $escaper->escapeHtml(__('Saved without a change to a simple field. Images, options, stock or other complex data may have changed.')) ?>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml(__('No field details for this action.')) ?>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php else: ?>
+                <?php foreach ($changes as $change): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml((string)($change['f'] ?? '')) ?></td>
+                        <td style="white-space:pre-wrap;word-break:break-word"><?= $escaper->escapeHtml((string)($change['o'] ?? '')) ?></td>
+                        <td style="white-space:pre-wrap;word-break:break-word"><?= $escaper->escapeHtml((string)($change['n'] ?? '')) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,108 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\AdminActionLog\ViewModel\LogGrid $viewModel */
+$viewModel = $block->getData('view_model');
+$filters = $viewModel->getFilters();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+?>
+<?php if (!$viewModel->isModuleEnabled()): ?>
+    <div class="message message-warning">
+        <div><?= $escaper->escapeHtml(__('Admin Action Log is disabled. New admin changes are not recorded. Enable it in Stores > Configuration > M-Connect Media > Admin Action Log.')) ?></div>
+    </div>
+<?php endif; ?>
+<form method="get" action="<?= $escaper->escapeUrl($viewModel->getFormUrl()) ?>" class="admin__fieldset" style="margin-bottom:20px">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
+        <label><?= $escaper->escapeHtml(__('Admin user')) ?><br>
+            <input type="text" class="admin__control-text" name="username" value="<?= $escaper->escapeHtmlAttr($filters['username']) ?>">
+        </label>
+        <label><?= $escaper->escapeHtml(__('Entity')) ?><br>
+            <select class="admin__control-select" name="entity_type">
+                <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+                <?php foreach ($viewModel->getTypeOptions() as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($value) ?>"<?= $filters['entity_type'] === $value ? ' selected' : '' ?>><?= $escaper->escapeHtml(__($label)) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('ID or config path')) ?><br>
+            <input type="text" class="admin__control-text" name="entity_id" value="<?= $escaper->escapeHtmlAttr($filters['entity_id']) ?>">
+        </label>
+        <label><?= $escaper->escapeHtml(__('Action')) ?><br>
+            <select class="admin__control-select" name="log_action">
+                <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+                <?php foreach ($viewModel->getActionOptions() as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($value) ?>"<?= $filters['log_action'] === $value ? ' selected' : '' ?>><?= $escaper->escapeHtml(__($label)) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('From')) ?><br>
+            <input type="date" class="admin__control-text" name="from" value="<?= $escaper->escapeHtmlAttr($filters['from']) ?>">
+        </label>
+        <label><?= $escaper->escapeHtml(__('To')) ?><br>
+            <input type="date" class="admin__control-text" name="to" value="<?= $escaper->escapeHtmlAttr($filters['to']) ?>">
+        </label>
+        <button type="submit" class="action-primary"><span><?= $escaper->escapeHtml(__('Filter')) ?></span></button>
+        <?php if ($viewModel->hasFilters()): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getResetUrl()) ?>"><?= $escaper->escapeHtml(__('Reset')) ?></a>
+        <?php endif; ?>
+    </div>
+</form>
+<div class="admin__data-grid-header">
+    <p><?= $escaper->escapeHtml(__('%1 records', $total)) ?></p>
+</div>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Time')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Admin user')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('IP address')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Entity')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('ID')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Label')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Scope')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Changed fields')) ?></th>
+            <th class="data-grid-th"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$total): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="10"><?= $escaper->escapeHtml($viewModel->hasFilters() ? __('No log entries match these filters.') : __('No admin actions recorded yet.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($rows as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('created_at'))) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('username')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('ip')) ?></td>
+                    <td><?= $escaper->escapeHtml(__($viewModel->getActionLabel((string)$row->getData('action')))) ?></td>
+                    <td><?= $escaper->escapeHtml(__($viewModel->getTypeLabel((string)$row->getData('entity_type')))) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('entity_id')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('entity_label')) ?></td>
+                    <td><?= $escaper->escapeHtml((string)$row->getData('scope')) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->getChangeSummary($row)) ?></td>
+                    <td><a href="<?= $escaper->escapeUrl($viewModel->getViewUrl($row)) ?>"><?= $escaper->escapeHtml(__('View')) ?></a></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1)) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page - 1)) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page + 1)) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($lastPage)) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

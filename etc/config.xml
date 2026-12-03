@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_admin_action_log>
+            <general>
+                <enabled>1</enabled>
+                <log_bulk_rows>0</log_bulk_rows>
+                <history_buttons>1</history_buttons>
+            </general>
+            <entities>
+                <product>1</product>
+                <category>1</category>
+                <customer>1</customer>
+                <order>1</order>
+                <cms>1</cms>
+                <rules>1</rules>
+                <config>1</config>
+                <admin_users>1</admin_users>
+            </entities>
+            <log>
+                <retention_days>90</retention_days>
+            </log>
+        </mconnect_admin_action_log>
+    </default>
+</config>

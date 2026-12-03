@@ -1,0 +1,28 @@
+{
+    "mconnect_admin_action_log": {
+        "column": {
+            "log_id": true,
+            "created_at": true,
+            "user_id": true,
+            "username": true,
+            "ip": true,
+            "action": true,
+            "entity_type": true,
+            "entity_id": true,
+            "entity_label": true,
+            "scope": true,
+            "request_action": true,
+            "change_count": true,
+            "changes": true
+        },
+        "index": {
+            "MCONNECT_ADMIN_ACTION_LOG_CREATED_AT": true,
+            "MCONNECT_ADMIN_ACTION_LOG_ENTITY_TYPE_ENTITY_ID": true,
+            "MCONNECT_ADMIN_ACTION_LOG_USER_ID_CREATED_AT": true,
+            "MCONNECT_ADMIN_ACTION_LOG_USERNAME": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

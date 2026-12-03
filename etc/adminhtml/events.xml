@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="catalog_product_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="catalog_product_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="catalog_category_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="catalog_category_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="catalog_category_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="customer_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="customer_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="customer_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="sales_order_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="sales_order_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="sales_order_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="sales_order_address_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="sales_order_address_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="sales_order_address_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="sales_order_status_history_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="sales_order_status_history_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="sales_order_status_history_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="cms_page_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="cms_page_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="cms_page_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="cms_block_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="cms_block_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="cms_block_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="salesrule_rule_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="salesrule_rule_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="salesrule_rule_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="catalogrule_rule_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="catalogrule_rule_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="catalogrule_rule_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="admin_user_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="admin_user_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="admin_user_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="authorization_roles_save_before">
+        <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
+    </event>
+    <event name="authorization_roles_save_after">
+        <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
+    </event>
+    <event name="authorization_roles_delete_after">
+        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
+    </event>
+    <event name="config_data_save_after">
+        <observer name="mconnect_admin_action_log_config_save" instance="Mconnect\AdminActionLog\Observer\ConfigSaveAfter"/>
+    </event>
+    <event name="config_data_delete_after">
+        <observer name="mconnect_admin_action_log_config_delete" instance="Mconnect\AdminActionLog\Observer\ConfigDeleteAfter"/>
+    </event>
+    <event name="catalog_product_attribute_update_before">
+        <observer name="mconnect_admin_action_log_attribute_update" instance="Mconnect\AdminActionLog\Observer\ProductAttributeUpdate"/>
+    </event>
+    <event name="controller_action_postdispatch">
+        <observer name="mconnect_admin_action_log_flush_bulk" instance="Mconnect\AdminActionLog\Observer\FlushBulk"/>
+    </event>
+</config>

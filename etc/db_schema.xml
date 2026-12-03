@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="mconnect_admin_action_log" resource="default" engine="innodb" comment="M-Connect Admin Action Log">
+        <column xsi:type="int" name="log_id" unsigned="true" nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At UTC"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="true" identity="false" comment="Admin User ID"/>
+        <column xsi:type="varchar" name="username" nullable="false" length="255" default="" comment="Admin Username"/>
+        <column xsi:type="varchar" name="ip" nullable="false" length="45" default="" comment="IP Address"/>
+        <column xsi:type="varchar" name="action" nullable="false" length="16" default="" comment="Action"/>
+        <column xsi:type="varchar" name="entity_type" nullable="false" length="32" default="" comment="Entity Type"/>
+        <column xsi:type="varchar" name="entity_id" nullable="false" length="255" default="" comment="Entity ID or Config Path"/>
+        <column xsi:type="varchar" name="entity_label" nullable="false" length="255" default="" comment="Entity Label"/>
+        <column xsi:type="varchar" name="scope" nullable="false" length="64" default="" comment="Scope"/>
+        <column xsi:type="varchar" name="request_action" nullable="false" length="255" default="" comment="Admin Route"/>
+        <column xsi:type="smallint" name="change_count" unsigned="true" nullable="false" identity="false" default="0" comment="Changed Fields"/>
+        <column xsi:type="mediumtext" name="changes" nullable="true" comment="Changes JSON"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <index referenceId="MCONNECT_ADMIN_ACTION_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_ADMIN_ACTION_LOG_ENTITY_TYPE_ENTITY_ID" indexType="btree">
+            <column name="entity_type"/>
+            <column name="entity_id"/>
+        </index>
+        <index referenceId="MCONNECT_ADMIN_ACTION_LOG_USER_ID_CREATED_AT" indexType="btree">
+            <column name="user_id"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_ADMIN_ACTION_LOG_USERNAME" indexType="btree">
+            <column name="username"/>
+        </index>
+    </table>
+</schema>
