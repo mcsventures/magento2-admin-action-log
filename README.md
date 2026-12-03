@@ -25,22 +25,28 @@ Without that record, a staff mistake and a break-in with a stolen admin password
 - A daily cron job deletes rows older than 90 days.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Admin Action Log for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Admin Action Log for Magento 2: Action log grid](docs/action-log-grid.png)
-*Action log grid*
+![Admin Action Log for Magento 2: The Admin Action Log grid](docs/action-log-grid.png)
+*The Admin Action Log grid* Every save and delete by a signed-in admin gets a row with the time, user, IP, record and changed fields. Filter by user, record type, ID, action or date.
 
-![Admin Action Log for Magento 2: Log entry product price](docs/log-entry-product-price.png)
-*Log entry product price*
+![Admin Action Log for Magento 2: A product price change, field by field](docs/log-entry-product-price.png)
+*A product price change, field by field* Opening a row shows who changed the record, from which IP and through which admin page, with the old and new value of each field.
 
-![Admin Action Log for Magento 2: Log entry config change](docs/log-entry-config-change.png)
-*Log entry config change*
+![Admin Action Log for Magento 2: A configuration change](docs/log-entry-config-change.png)
+*A configuration change* Changes in Stores, Configuration are logged too, so you can see who changed the store phone number and what it was before.
 
-![Admin Action Log for Magento 2: Log entry hidden secret](docs/log-entry-hidden-secret.png)
-*Log entry hidden secret*
+![Admin Action Log for Magento 2: Passwords are never stored](docs/log-entry-hidden-secret.png)
+*Passwords are never stored* Password and encrypted settings are logged as hidden. You still see who changed the DHL password and when, but not the value.
 
-![Admin Action Log for Magento 2: Settings](docs/settings.png)
-*Settings*
+![Admin Action Log for Magento 2: Choose what to record](docs/settings.png)
+*Choose what to record* Turn logging on or off, pick which record types to track, choose one summary row or one row per record for mass actions, and set how long rows are kept.
 
 ![Admin Action Log for Magento 2, step by step](docs/flow.gif)
 
