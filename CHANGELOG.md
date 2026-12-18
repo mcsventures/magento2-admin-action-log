@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-18
+- Fix: deleting an admin user now writes a Delete row. Magento removes admin users with a direct query that skips the model delete event, so 1.0.0 recorded nothing for it. A plugin on the admin user resource model now records the delete.
+- Adds `magento/module-user` to the dependencies.
+
 ## 1.0.0 - 2026-12-21
 - First release.
 - Records admin saves and deletes with old and new values for products, categories, customers, orders (state, status, customer details, comments, addresses), CMS pages and blocks, cart and catalog price rules, configuration values and admin users and roles.

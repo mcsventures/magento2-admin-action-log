@@ -3,7 +3,7 @@
     "description": "Records who changed what in the Magento 2 admin: products, categories, customers, orders, CMS, price rules, configuration and admin users, with old and new values.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "admin", "audit", "action-log", "security"],
     "homepage": "https://www.mconnectmedia.com/magento-2-admin-action-log.html",
     "require": {
@@ -16,7 +16,8 @@
         "magento/module-catalog": "*",
         "magento/module-customer": "*",
         "magento/module-sales": "*",
-        "magento/module-ui": "*"
+        "magento/module-ui": "*",
+        "magento/module-user": "*"
     },
     "autoload": {
         "files": ["registration.php"],

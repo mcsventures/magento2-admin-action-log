@@ -96,9 +96,6 @@
     <event name="admin_user_save_after">
         <observer name="mconnect_admin_action_log_save_after" instance="Mconnect\AdminActionLog\Observer\SaveAfter"/>
     </event>
-    <event name="admin_user_delete_after">
-        <observer name="mconnect_admin_action_log_delete_after" instance="Mconnect\AdminActionLog\Observer\DeleteAfter"/>
-    </event>
     <event name="authorization_roles_save_before">
         <observer name="mconnect_admin_action_log_save_before" instance="Mconnect\AdminActionLog\Observer\SaveBefore"/>
     </event>
