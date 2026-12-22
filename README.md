@@ -159,6 +159,8 @@ Need more entities in the log, or a Slack message for some changes? Our [Magento
 - CMS Script Watch: [GitHub](https://github.com/mcsventures/magento2-cms-script-watch), [product page](https://www.mconnectmedia.com/magento-2-cms-script-watch.html)
 - CMS Revision History: [GitHub](https://github.com/mcsventures/magento2-cms-revision-history), [product page](https://www.mconnectmedia.com/magento-2-cms-revision-history.html)
 
+- Admin Session Manager: [GitHub](https://github.com/mcsventures/magento2-admin-session-manager) | [Product page](https://www.mconnectmedia.com/magento-2-admin-session-manager.html)
+
 All our Magento 2 extensions: [https://www.mconnectmedia.com/magento-2-extensions.html](https://www.mconnectmedia.com/magento-2-extensions.html)
 
 ## License
