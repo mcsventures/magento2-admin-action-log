@@ -17,7 +17,7 @@ Without that record, a staff mistake and a break-in with a stolen admin password
 - For each save by a signed-in admin it writes one row to `mconnect_admin_action_log`: time, admin username and ID, IP address, action (create, update, delete, comment, mass action, reset to default), entity type and ID, a label (SKU, email, order number, title or config path), scope, the admin route, and the changed fields with old and new values.
 - Compares the values the record was loaded with against the values it was saved with. Only simple values are compared (text, numbers, dates, yes/no, multiselect lists). Values longer than 1,000 characters are cut.
 - Orders: records state, status, customer email, first and last name and customer group changes, each new order comment (text, status, notified flag) and order address edits.
-- Configuration: records the path, scope, previous value and new value, and "Use Default" resets. Values of encrypted fields, password fields and any path containing words like password, secret, token or key are stored as `[hidden]`.
+- Configuration: records the path, scope, previous value and new value, and "Use Default" resets. Values of encrypted fields, password fields and any path containing password, secret, token, hash, signature, `api_key`, `private_key`, `access_key` or `encryption_key` are stored as `[hidden]`. A plain text setting with another name, for example `license_key`, is stored as it is.
 - Admin users: password changes show as `[hidden]`. Login counters and similar fields are ignored.
 - Mass actions (mass delete, mass assign customer group, mass enable or disable of CMS pages, mass hold of orders and so on) write one summary row per entity type with the record count and the first 50 IDs. Product mass status change also writes one summary row with the attribute and new value.
 - Admin page **System > Tools > Admin Action Log**: newest first, 50 rows per page, filters for admin user, entity, ID or config path, action and date range. Each row opens a detail page with a Field / Old value / New value table.
@@ -91,7 +91,7 @@ With Enabled set to No, nothing is recorded and the buttons are hidden. The clea
 | Magento | Open Source or Adobe Commerce 2.4.4 or later |
 | Tested on | 2.4.8 and 2.4.9 |
 | PHP | 7.4 or later (any version your Magento release supports) |
-| Modules | `Magento_Backend`, `Magento_Config`, `Magento_Store`, `Magento_Eav`, `Magento_Catalog`, `Magento_Customer`, `Magento_Sales`, `Magento_Ui` |
+| Modules | `Magento_Backend`, `Magento_Config`, `Magento_Store`, `Magento_Eav`, `Magento_Catalog`, `Magento_Customer`, `Magento_Sales`, `Magento_Ui`, `Magento_User` |
 
 Magento cron must run for the cleanup.
 
