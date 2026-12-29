@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Fixed: a change from "1234" to "01234" in a postcode, phone number, SKU or setting was treated as no change, because both are the same number. An order address edit of that kind left no row at all. The same goes for a leading plus sign and for codes of 16 digits or more.
+
 ## 1.0.1 - 2026-12-18
 - Fix: deleting an admin user now writes a Delete row. Magento removes admin users with a direct query that skips the model delete event, so 1.0.0 recorded nothing for it. A plugin on the admin user resource model now records the delete.
 - Adds `magento/module-user` to the dependencies.

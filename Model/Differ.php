@@ -145,7 +145,9 @@ class Differ
             return true;
         }
         if (is_numeric($a) && is_numeric($b)) {
-            return abs((float)$a - (float)$b) < 0.000001;
+            // Postcodes, phone numbers and long codes: "1234" and "01234" are equal numbers but different values.
+            $code = '/^-?0\d|^\+|^\d{16}/';
+            return !preg_match($code, $a) && !preg_match($code, $b) && abs((float)$a - (float)$b) < 0.000001;
         }
         // Dates saved as "2026-12-03" and read back as "2026-12-03 00:00:00".
         $date = '/^(\d{4}-\d{2}-\d{2})(?: 00:00:00)?$/';
