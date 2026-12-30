@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2027-01-02
 - Fixed: a change from "1234" to "01234" in a postcode, phone number, SKU or setting was treated as no change, because both are the same number. An order address edit of that kind left no row at all. The same goes for a leading plus sign and for codes of 16 digits or more.
 
 ## 1.0.1 - 2026-12-18
