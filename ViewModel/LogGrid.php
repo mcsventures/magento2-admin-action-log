@@ -87,9 +87,9 @@ class LogGrid implements ArgumentInterface
             $type = (string)$this->request->getParam('entity_type', '');
             $action = (string)$this->request->getParam('log_action', '');
             $this->filters = [
-                'username' => substr(trim((string)$this->request->getParam('username', '')), 0, 255),
+                'username' => mb_substr(trim((string)$this->request->getParam('username', '')), 0, 255, 'UTF-8'),
                 'entity_type' => isset(EntityMap::TYPE_LABELS[$type]) ? $type : '',
-                'entity_id' => substr(trim((string)$this->request->getParam('entity_id', '')), 0, 255),
+                'entity_id' => mb_substr(trim((string)$this->request->getParam('entity_id', '')), 0, 255, 'UTF-8'),
                 'log_action' => isset(EntityMap::ACTION_LABELS[$action]) ? $action : '',
                 'from' => $this->cleanDate((string)$this->request->getParam('from', '')),
                 'to' => $this->cleanDate((string)$this->request->getParam('to', '')),
