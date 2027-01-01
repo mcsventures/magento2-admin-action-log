@@ -97,8 +97,9 @@ Magento cron must run for the cleanup.
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-admin-action-log), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-admin-action-log vcs https://github.com/mcsventures/magento2-admin-action-log
 composer require mconnect/module-admin-action-log:^1.0
 bin/magento module:enable Mconnect_AdminActionLog
 bin/magento setup:upgrade
